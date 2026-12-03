@@ -249,6 +249,7 @@ External & Mail link removal for all the blocks.
   }
 
   & > h1.documentFirstHeading,
+  & > .block.html,
   & > .block.__button,
   & > .block.eventMetadata .details-container,
   & > .block.listing .listing-item,
@@ -372,6 +373,7 @@ External & Mail link removal for all the blocks.
   }
 
   .block-editor-title h1,
+  .block-editor-html:not(.contained),
   .block-editor-accordion .accordion-block,
   .block.introduction .slate-editor,
   .block.heading .heading-wrapper,
