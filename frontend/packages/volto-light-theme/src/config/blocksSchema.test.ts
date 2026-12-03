@@ -5,6 +5,7 @@ import { blocksConfig as coreBlocksConfig } from '@plone/volto/config/Blocks';
 import blocksSchemaMiddleware from '@plone/volto/express-middleware/blocks-schema';
 import installVoltoSlate from '@plone/volto-slate';
 
+import installAccordionBlock from '@eeacms/volto-accordion-block';
 import installBannerBlock from '@kitconcept/volto-banner-block';
 import installButtonBlock from '@kitconcept/volto-button-block';
 import installCalendarBlock from '@kitconcept/volto-calendar-block';
@@ -43,8 +44,9 @@ type Block = {
   [key: string]: any;
 };
 
-// The registry keys of the ten block add-ons, as the endpoint lists them.
+// The registry keys of the block add-ons, as the endpoint lists them.
 const addonBlocks = [
+  'accordion',
   'banner',
   '__button',
   'eventCalendar',
@@ -60,6 +62,10 @@ const addonBlocks = [
 // Known gaps: the check is skipped and its reason is shown in the test name.
 // Nothing is patched in the add-ons or the theme to hide them.
 const knownGaps: Record<string, Record<string, string>> = {
+  accordion: {
+    dataAdapter:
+      'the accordion add-on registers no dataAdapter: its block data is stored as the editor saves it',
+  },
   eventCalendar: {
     dataAdapter:
       'the theme replaces the blocksConfig entry of the calendar add-on in config/blocks.tsx, so the add-on dataAdapter is not in the final config',
@@ -83,6 +89,7 @@ const checkFor = (
 const installAll = () => {
   installVoltoSlate(config);
   [
+    installAccordionBlock,
     installButtonBlock,
     installCalendarBlock,
     installCarouselBlock,
@@ -97,10 +104,13 @@ const installAll = () => {
   installThemeBlocks(config);
 };
 
-// Calls the endpoint's own middleware for one block, as an editor would.
-async function fetchBlock(id: string) {
+// Calls the endpoint's own middleware for one block, or for the list of
+// blocks when no ID is given, as an editor would.
+async function fetchBlock(id?: string) {
   const middleware = blocksSchemaMiddleware();
-  const url = `/@blocks-schema/${encodeURIComponent(id)}`;
+  const url = id
+    ? `/@blocks-schema/${encodeURIComponent(id)}`
+    : '/@blocks-schema';
 
   return await new Promise<{ status: number; body: any }>((resolve, reject) => {
     const req = {
@@ -215,5 +225,48 @@ describe('@blocks-schema for the block add-ons, in the final theme config', () =
       expect(typeof body.docs).toBe('string');
       expect(body.docs.trim()).not.toBe('');
     });
+  });
+});
+
+describe('@blocks-schema for the accordion block', () => {
+  it('lists the accordion block in the list of blocks', async () => {
+    const { status, body } = await fetchBlock();
+    expect(status).toBe(200);
+
+    const item = body.items.find(
+      (item: { id: string }) => item.id === 'accordion',
+    );
+    expect(item, 'accordion is not listed').toBeTruthy();
+    expect(item.title).toBeTruthy();
+    expect(item.description, 'accordion has no docs summary').toBeTruthy();
+    expect(item['@id']).toMatch(/\/@blocks-schema\/accordion$/);
+  });
+
+  it('returns its schema with the theme fields and defaults', async () => {
+    const { status, body } = await fetchBlock('accordion');
+    expect(status).toBe(200);
+    expect(body.error).toBeUndefined();
+    expectWellFormedSchema(body.schema);
+
+    // The add-on's own fields, from its blockSchema
+    expect(body.schema.properties).toHaveProperty('title_size');
+    expect(body.schema.properties).toHaveProperty('filtering');
+
+    // Added by the theme's schemaEnhancer for the accordion
+    expect(body.schema.properties.styles).toBeTruthy();
+    expect(body.schema.properties.theme).toMatchObject({
+      widget: 'color_picker',
+    });
+    expect(body.schema.fieldsets.map((f: { id: string }) => f.id)).toContain(
+      'styling',
+    );
+
+    // The theme removes the options fieldset and overrides the add-on defaults
+    expect(
+      body.schema.fieldsets.map((f: { id: string }) => f.id),
+    ).not.toContain('options');
+    expect(body.schema.properties.collapsed.default).toBe(false);
+    expect(body.schema.properties.non_exclusive.default).toBe(false);
+    expect(body.schema.properties.right_arrows.default).toBe(true);
   });
 });
