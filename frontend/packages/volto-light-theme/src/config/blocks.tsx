@@ -251,9 +251,9 @@ export default function install(config: ConfigType) {
     config.blocks.blocksConfig.hero.restricted = true;
   }
 
-  // Remove HTML block
   if (config.blocks.blocksConfig?.html) {
-    config.blocks.blocksConfig.html.restricted = true;
+    config.blocks.blocksConfig.html.restricted = ({ user }) =>
+      !user?.roles?.includes('Site Administrator');
   }
   // Remove Description block
   if (config.blocks.blocksConfig?.description) {
