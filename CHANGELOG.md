@@ -1,6 +1,34 @@
 # kitconcept's volto-light-theme Release Notes
 
 <!-- towncrier release notes start -->
+## 8.2.1 (2026-12-07)
+
+### Backend
+
+No significant changes.
+
+
+
+
+### Frontend
+
+
+#### Internal
+
+- Upgrade `@eeacms/volto-accordion-block` to 14.1.0, so the accordion block is described by the `@blocks-schema` endpoint. @ericof [#984](https://github.com/kitconcept/volto-light-theme/pull/984)
+- Renamed the `core/` acceptance tests to `common/`, the tests every VLT-based distribution runs against its own site, and made them independent of VLT's own markup and content model. @sneridagh 
+
+
+
+### Project
+
+
+#### Internal
+
+- Upgrade `@eeacms/volto-accordion-block` to 14.1.0, so the accordion block is described by the `@blocks-schema` endpoint. @ericof [#984](https://github.com/kitconcept/volto-light-theme/pull/984)
+
+
+
 ## 8.2.0 (2026-11-27)
 
 ### Backend

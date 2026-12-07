@@ -1,1 +1,0 @@
-Renamed the `core/` acceptance tests to `common/`, the tests every VLT-based distribution runs against its own site, and made them independent of VLT's own markup and content model. @sneridagh
