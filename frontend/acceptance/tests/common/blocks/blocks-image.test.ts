@@ -1,5 +1,3 @@
-import { fixturePath } from '../../fixtures';
-import type { Page } from '@playwright/test';
 import { expect, test } from '../../test';
 import { addBlockFromChooser, save } from '../../blocks';
 import { expectLoadedImage } from '../../main/teaser';
@@ -10,17 +8,8 @@ import {
   externalImageURL,
   pickSidebarButton,
   routeExternalMedia,
+  uploadImage,
 } from './media';
-
-async function uploadImage(page: Page) {
-  await addBlockFromChooser(page, 'Image');
-  await page
-    .locator('.block-editor-image input[type=file]')
-    .setInputFiles(fixturePath('image.png'));
-  const image = page.locator('.block.image img');
-  await expect(image).toHaveAttribute('src', /\/image\.png\/@@images\/image-/);
-  await expectLoadedImage(image);
-}
 
 test.describe('Image blocks', () => {
   test.beforeEach(async ({ page }) => {
@@ -127,20 +116,4 @@ test.describe('Image blocks', () => {
       );
     });
   }
-
-  test('A small floating image gets the narrow container width', async ({
-    page,
-  }) => {
-    await uploadImage(page);
-    await pickSidebarButton(page, 'Left');
-    const small = page.getByRole('button', { name: 'Small', exact: true });
-    await expect(small).toBeEnabled();
-    await small.click();
-    await save(page);
-    await expectBlockStyle(
-      page.locator('.block.image'),
-      'var(--align-left)',
-      'var(--narrow-container-width)',
-    );
-  });
 });

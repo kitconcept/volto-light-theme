@@ -54,8 +54,8 @@ make ci-acceptance-test
 Filter tests from `frontend/`:
 
 ```sh
-pnpm test:acceptance core/blocks-listing
-pnpm test:acceptance core/basic
+pnpm test:acceptance common/blocks-listing
+pnpm test:acceptance common/basic
 pnpm test:acceptance acceptance/tests/a11y.test.ts
 ```
 
@@ -94,6 +94,21 @@ For Storybook, start its server and run `make acceptance-visual-test-storybook`.
 Both targets synchronize the external baseline repository before opening Playwright.
 The headless frontend commands are `pnpm test:visual` and `pnpm test:storybook`.
 See the visual regression guide in `docs/how-to-guides/visual-regression-tests.md` for baseline updates and CI workflows.
+
+## Tests shared with distributions
+
+`tests/common/` holds the tests that every distribution based on VLT runs against its own site, besides VLT itself.
+A distribution checks out VLT (for example with mrs-developer) and adds a Playwright project with `testDir` pointing to `tests/common/`.
+
+The contract: every test in `common/` passes on any VLT-based distribution, without skips.
+So a test in `common/` must not depend on VLT's own markup or content model:
+
+- Find elements by role, label, or text, not by VLT-specific classes or ids.
+- Use content types and fields every distribution has (Document, Image, Event, News Item, File, Link). Distributions may change other types; for example, a News Item may have no `image` field.
+- When a distribution only renames something, accept both names, as `PATH_CRITERION` does for the "Location" and "Path" criterion.
+- Put checks of VLT's own markup and behaviour in `tests/main/`, which only VLT runs.
+
+When a distribution finds a test in `common/` that fails for a VLT-specific reason, fix the test here or move that part to `tests/main/`.
 
 ## Write acceptance tests
 

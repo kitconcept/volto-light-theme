@@ -1,6 +1,8 @@
 import { fixturePath } from '../../fixtures';
 import type { Locator, Page } from '@playwright/test';
 import { expect } from '../../test';
+import { addBlockFromChooser } from '../../blocks';
+import { expectLoadedImage } from '../../main/teaser';
 
 export const externalImageURL =
   'https://github.com/plone/volto/raw/main/logos/volto-colorful.png';
@@ -54,3 +56,13 @@ export const centeredWidths = [
   ['Layout', 'var(--layout-container-width)'],
   ['Full', '100%'],
 ] as const;
+
+export async function uploadImage(page: Page) {
+  await addBlockFromChooser(page, 'Image');
+  await page
+    .locator('.block-editor-image input[type=file]')
+    .setInputFiles(fixturePath('image.png'));
+  const image = page.locator('.block.image img');
+  await expect(image).toHaveAttribute('src', /\/image\.png\/@@images\/image-/);
+  await expectLoadedImage(image);
+}
