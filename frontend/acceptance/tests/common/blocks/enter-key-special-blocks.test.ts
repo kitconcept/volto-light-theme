@@ -14,7 +14,13 @@ for (const [name, type, label, section, count] of [
   }) => {
     await chooseBlock(page, type, label, section);
     if (type === 'slate') {
-      const editor = page.locator('.block-editor-slate [contenteditable=true]').first();
+      // Volto renders a Text block read-only while it is out of view, so
+      // bring the new block into view before waiting for its editor.
+      const block = page.locator(
+        '.block-editor-slate:has(.block.slate.selected)',
+      );
+      await block.scrollIntoViewIfNeeded();
+      const editor = block.locator('[contenteditable=true]');
       await editor.click();
       await expect(editor).toBeFocused();
       await editor.press('Enter');
