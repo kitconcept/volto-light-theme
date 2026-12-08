@@ -7,6 +7,7 @@ import {
   editListing,
   typeCriterion,
   addCriterion,
+  PATH_CRITERION,
   relativeLocation,
   expectServerMarkup,
   items,
@@ -183,7 +184,7 @@ for (const mode of [
       await editListing(page, '/my-page/my-folder');
     }
     if (mode === 'absolute') {
-      const row = await addCriterion(page, 'Location');
+      const row = await addCriterion(page, PATH_CRITERION);
       await row.getByRole('button', { name: 'Open object browser' }).click();
       await expect(
         page.locator('aside').getByLabel('Select My Image', { exact: true }),

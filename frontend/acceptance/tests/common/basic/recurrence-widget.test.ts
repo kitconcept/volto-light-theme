@@ -7,11 +7,15 @@ function occurrences(container: Locator) {
 }
 
 async function choose(container: Locator, selector: string, option: string) {
-  await container.locator(selector).click();
-  await container
-    .locator('.react-select__menu')
-    .getByText(option, { exact: true })
-    .click();
+  const select = container.locator(selector);
+  const menu = container.locator('.react-select__menu');
+  await select.click();
+  // Depending on the layout, the click can land on the select's input and
+  // only focus it. The keyboard opens the menu either way.
+  if (!(await menu.isVisible())) {
+    await select.press('ArrowDown');
+  }
+  await menu.getByText(option, { exact: true }).click();
 }
 
 async function date(container: Locator, selector: string, value: string) {

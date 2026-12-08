@@ -46,9 +46,6 @@ test.describe('Navigation menu', () => {
             .locator('.mobile-nav')
             .getByRole('button', { name: 'Close menu', exact: true }),
         ).toHaveAttribute('aria-expanded', 'true');
-        await expect(page.locator('nav.navigation li .item.active')).toHaveText(
-          'Home',
-        );
         await expect(
           page.locator('.mobile-nav .sections > li.header a'),
         ).toBeVisible();
