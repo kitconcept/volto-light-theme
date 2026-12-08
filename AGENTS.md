@@ -96,6 +96,16 @@ Import acceptance fixtures from `frontend/acceptance/tests/test.ts` to reset the
 The read-only a11y suite uses `a11y-test.ts` to import example content once per worker and reuse it across its checks.
 Use the `expectNoAccessibilityViolations` helper for accessibility assertions and `fixturePath` for local fixture files.
 
+### Where a new test goes
+
+`frontend/acceptance/tests/common/` is shared: every VLT-based distribution (for example kitconcept.intranet) runs it against its own site, and it must pass there without skips.
+Put a test in `common/` only if it checks behaviour that any distribution has.
+Find elements by role, label, or text, and use only the content types and fields every distribution has (Document, Image, Event, News Item, File, Link).
+Put a test of VLT's own markup, classes, design choices, or content model in `tests/main/`, which only VLT runs.
+When unsure, prefer `main/`: a test that fails in a distribution costs more than one that only runs in VLT.
+If a distribution reports a `common/` failure for a VLT-specific reason, fix the test or move that part to `main/`; don't skip it in the distribution.
+See "Tests shared with distributions" in `frontend/acceptance/README.md` for details.
+
 ## Editing Rules
 
 - Read the nearest `AGENTS.md` before editing.
