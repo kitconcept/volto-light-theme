@@ -2,6 +2,13 @@
 
 <!-- towncrier release notes start -->
 
+## 8.3.0 (2026-12-09)
+
+
+### New features:
+
+- Added an "Infobox Block" example page to the example content. @iFlameing 
+
 ## 8.2.1 (2026-12-07)
 
 No significant changes.

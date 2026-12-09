@@ -1,6 +1,50 @@
 # kitconcept's volto-light-theme Release Notes
 
 <!-- towncrier release notes start -->
+## 8.3.0 (2026-12-09)
+
+### Backend
+
+
+#### New features:
+
+- Added an "Infobox Block" example page to the example content. @iFlameing 
+
+
+
+### Frontend
+
+
+#### Feature
+
+- Added the `@kitconcept/volto-infobox-block` add-on with a background color picker. @iFlameing 
+
+
+#### Internal
+
+- Upgrade `@kitconcept/volto-highlight-block` to 5.4.0. @sneridagh [#989](https://github.com/kitconcept/volto-light-theme/pull/989)
+
+
+
+### Project
+
+
+#### Feature
+
+- Added `@kitconcept/volto-infobox-block` to the recommended add-ons. @iFlameing 
+
+
+#### Internal
+
+- Upgrade `@kitconcept/volto-highlight-block` to 5.4.0. @sneridagh [#989](https://github.com/kitconcept/volto-light-theme/pull/989)
+
+
+#### Documentation
+
+- Explain in `AGENTS.md` where a new acceptance test goes: the shared `common/` folder that every VLT-based distribution runs, or `main/`. @sneridagh 
+
+
+
 ## 8.2.1 (2026-12-07)
 
 ### Backend

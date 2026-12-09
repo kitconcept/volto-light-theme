@@ -8,6 +8,18 @@
 
 <!-- towncrier release notes start -->
 
+## 8.3.0 (2026-12-09)
+
+
+### Feature
+
+- Added the `@kitconcept/volto-infobox-block` add-on with a background color picker. @iFlameing 
+
+
+### Internal
+
+- Upgrade `@kitconcept/volto-highlight-block` to 5.4.0. @sneridagh [#989](https://github.com/kitconcept/volto-light-theme/pull/989)
+
 ## 8.2.1 (2026-12-07)
 
 
