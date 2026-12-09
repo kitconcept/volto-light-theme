@@ -1,0 +1,1 @@
+Stopped copying the whole `frontend/packages` folder into the Storybook build, which made the Read the Docs output exceed 2 GB and the build fail. @sneridagh
