@@ -1605,6 +1605,9 @@ importers:
 
   packages/volto-heading-block/packages/volto-heading-block:
     dependencies:
+      github-slugger:
+        specifier: 1.4.0
+        version: 1.4.0
       react:
         specifier: 18.2.0
         version: 18.2.0
