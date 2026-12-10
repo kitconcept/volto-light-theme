@@ -100,7 +100,7 @@ Nevertheless, you can choose to install only those you want to use.
   "@kitconcept/volto-calendar-block": "^1.1.0",
   "@kitconcept/volto-carousel-block": "^3.1.0",
   "@kitconcept/volto-dsgvo-banner": "^4.0.0-alpha.3",
-  "@kitconcept/volto-heading-block": "^2.6.0",
+  "@kitconcept/volto-heading-block": "^2.6.1",
   "@kitconcept/volto-highlight-block": "^5.4.0",
   "@kitconcept/volto-infobox-block": "^1.0.0-alpha.1",
   "@kitconcept/volto-introduction-block": "^1.5.0",
