@@ -1,6 +1,34 @@
 # kitconcept's volto-light-theme Release Notes
 
 <!-- towncrier release notes start -->
+## 8.3.1 (2026-12-10)
+
+### Backend
+
+No significant changes.
+
+
+
+
+### Frontend
+
+
+#### Internal
+
+- Stopped copying the whole `frontend/packages` folder into the Storybook build, which made the Read the Docs output exceed 2 GB and the build fail. @sneridagh [#990](https://github.com/kitconcept/volto-light-theme/pull/990)
+- Upgrade volto-heading-block to 2.6.1. @iRohitSingh 
+
+
+
+### Project
+
+
+#### Internal
+
+- Upgrade volto-heading-block to 2.6.1. @iRohitSingh 
+
+
+
 ## 8.3.0 (2026-12-09)
 
 ### Backend
