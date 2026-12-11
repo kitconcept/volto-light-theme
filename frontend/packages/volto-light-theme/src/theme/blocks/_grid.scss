@@ -256,6 +256,12 @@
   h2.headline {
     margin-left: 10px !important;
   }
+
+  // The empty cell keeps its own light background, so its text stays dark
+  // instead of taking the theme's foreground.
+  .gridBlock-empty-placeholder {
+    color: $black;
+  }
 }
 
 // Dynamic font sizes depending on number of columns for in-grid blocks
