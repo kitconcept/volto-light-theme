@@ -45,8 +45,17 @@
   }
 
   // Summary
-  :not(.has--align--left, .has--align--right) > & .card-summary {
+  .card-summary {
     padding-top: $spacing-medium;
+  }
+  // Side-aligned cards start level with the image. The align class is on the
+  // card's parent in view mode but on the block editor wrapper in edit mode,
+  // so match it as any ancestor.
+  .has--align--left &,
+  .has--align--right & {
+    .card-summary {
+      padding-top: 0;
+    }
   }
   .card-summary {
     @container (max-width: #{$largest-mobile-screen}) {
