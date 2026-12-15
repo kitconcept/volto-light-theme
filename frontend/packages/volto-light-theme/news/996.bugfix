@@ -1,0 +1,1 @@
+Show the site colours and footer links on a page that is not found, instead of the defaults: `Theming` and the footer links fall back to `errorContext`, which now keeps its settings while the page is fetched again in the browser. @jladage
