@@ -9,6 +9,8 @@ import type {
   SiteFooterSettings,
 } from '../../../types';
 import type { Content } from '@plone/types';
+import { useSelector } from 'react-redux';
+import isEmpty from 'lodash/isEmpty';
 import SlotRenderer from '@plone/volto/components/theme/SlotRenderer/SlotRenderer';
 
 const FollowUsPostFooterLogoAndLinks = ({ content }: { content: Content }) => {
@@ -32,7 +34,12 @@ const FollowUsPostFooterLogoAndLinks = ({ content }: { content: Content }) => {
     ? `data:${post_footer_logo['content-type']};base64,${post_footer_logo.data}`
     : flattenToAppURL(post_footer_logo?.download);
 
-  return content ? (
+  // A page that is not found has no content, but its footer links came with the error.
+  const errorContext = useSelector(
+    (state: { errorContext: Content }) => state.errorContext,
+  );
+
+  return content || !isEmpty(errorContext) ? (
     <Container className="default follow-us-links-and-logo">
       {social_links?.length > 0 && (
         <div className="follow-us">

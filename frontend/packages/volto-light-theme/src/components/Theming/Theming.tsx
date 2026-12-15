@@ -10,6 +10,7 @@ type FormState = {
   content: {
     data: Content;
   };
+  errorContext: Content;
   form: {
     global: Content;
   };
@@ -30,8 +31,14 @@ function buildStyleTag(content: Partial<Content>, colors: SiteThemeSettings) {
 
 const Theming = ({ content }: { content: Content }) => {
   const location = useLocation();
-  const colorSettings =
-    content?.['@components']?.inherit?.['voltolighttheme.theme']?.data;
+  // A page that is not found has no content: its inherited settings come with the
+  // error, as in useLiveData.
+  const errorContext = useSelector<FormState, Content>(
+    (state) => state.errorContext,
+  );
+  const colorSettings = (content ?? errorContext)?.['@components']?.inherit?.[
+    'voltolighttheme.theme'
+  ]?.data;
   const formData = useSelector<FormState, Content>(
     (state) => state.form.global,
   );
