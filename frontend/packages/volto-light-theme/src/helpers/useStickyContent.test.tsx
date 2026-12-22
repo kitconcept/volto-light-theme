@@ -48,4 +48,20 @@ describe('useStickyContent', () => {
     set({ content: { data: null, get: { error: { status: 404 } } } });
     expect(hook.result.current).toBeNull();
   });
+
+  it('ignores the partial data left by an unlock after the reset', () => {
+    const { hook, set } = setup({ content: { data: page } });
+    set({ content: { data: null, get: {} } });
+    set({ content: { data: { lock: { locked: false } }, get: {} } });
+    expect(hook.result.current).toBe(page);
+    set({ content: { data: other } });
+    expect(hook.result.current).toBe(other);
+  });
+
+  it('forgets the last content after an error', () => {
+    const { hook, set } = setup({ content: { data: page } });
+    set({ content: { data: null, get: { error: { status: 404 } } } });
+    set({ content: { data: null, get: {} } });
+    expect(hook.result.current).toBeNull();
+  });
 });

@@ -15,7 +15,11 @@ type FormState = {
  * the control panel, contents, sharing or history views). This avoids the
  * header, footer and logo falling back to their defaults for a moment.
  * When the content request failed, `null` is returned as usual, so error
- * pages keep using `errorContext`.
+ * pages keep using `errorContext`, and the last content is forgotten.
+ *
+ * Only data with an `@id` counts as loaded content: the response of unlocking
+ * the page after leaving the edit form can arrive between the reset and the
+ * new content, and it leaves just `{ lock }` in the store.
  */
 export function useStickyContent(): Content {
   const content = useSelector<FormState, Content | null>(
@@ -25,12 +29,13 @@ export function useStickyContent(): Content {
   const hasError = useSelector<FormState, boolean>(
     (state) => !!state.content.get?.error,
   );
-  const lastContent = useRef<Content | null>(content);
+  const lastContent = useRef<Content | null>(null);
 
-  if (content) {
+  if (content?.['@id']) {
     lastContent.current = content;
-    return content;
+  } else if (hasError) {
+    lastContent.current = null;
   }
 
-  return (hasError ? content : lastContent.current) as Content;
+  return lastContent.current as Content;
 }

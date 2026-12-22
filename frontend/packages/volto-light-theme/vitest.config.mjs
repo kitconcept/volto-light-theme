@@ -42,6 +42,7 @@ const addonDependencies = [
   'react',
   'react-aria-components',
   'react-contenteditable',
+  'react-cookie',
   'react-dom',
   'react-intl',
   'react-redux',

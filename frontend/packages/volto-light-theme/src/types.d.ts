@@ -49,6 +49,7 @@ export type SiteHeaderSettings = {
   intranet_flag: string;
   header_actions: Array<headerAction>;
   has_intranet_header: boolean;
+  has_fat_menu?: boolean;
 };
 
 export type SiteThemeSettings = {
