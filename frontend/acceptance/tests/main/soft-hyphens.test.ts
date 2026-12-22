@@ -6,7 +6,7 @@ import { expect, test } from '../test';
 
 // U+00AD SOFT HYPHEN: invisible unless the browser breaks the line there,
 // in which case it renders a hyphen.
-const SHY = '­';
+const SHY = '\u00AD';
 
 // A long German compound with a soft hyphen at every syllable boundary.
 const SYLLABLES =
@@ -21,6 +21,38 @@ const countShy = (text: string) => text.split(SHY).length - 1;
 
 const textOf = (locator: Locator) =>
   locator.evaluate((el) => el.textContent ?? '');
+
+// The text before each line break the browser made inside the element.
+const textBeforeLineBreaks = (locator: Locator) =>
+  locator.evaluate((el, shy) => {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    const breaks: string[] = [];
+    let before = '';
+    let lineTop: number | undefined;
+    while (walker.nextNode()) {
+      const node = walker.currentNode as Text;
+      for (let i = 0; i < node.data.length; i++) {
+        // A soft hyphen has no box of its own unless the line breaks there.
+        if (node.data[i] !== shy) {
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          // After a break, the first rectangle can belong to the hyphen on the
+          // previous line, so use the last one.
+          const { top, height } = Array.from(range.getClientRects()).at(-1)!;
+          if (lineTop !== undefined && top > lineTop + height / 2) {
+            breaks.push(before);
+          }
+          lineTop = top;
+        }
+        before += node.data[i];
+      }
+    }
+    return breaks;
+  }, SHY);
+
+const hyphensOf = (locator: Locator) =>
+  locator.evaluate((el) => getComputedStyle(el).hyphens);
 
 const slate = (type: string, text: string) => ({
   '@type': 'slate',
@@ -117,19 +149,22 @@ test.describe('Soft hyphens in view mode', () => {
     }
   });
 
-  test('Long soft-hyphenated words wrap instead of overflowing', async ({
+  test('Long words break at soft hyphens without overflowing', async ({
     page,
   }) => {
     for (const [name, locator] of Object.entries(viewLocations(page))) {
-      const { overflows, lines } = await locator.evaluate((el) => {
-        const lineHeight = parseFloat(getComputedStyle(el).lineHeight);
-        return {
-          overflows: el.scrollWidth > el.clientWidth + 1,
-          lines: Math.round(el.getBoundingClientRect().height / lineHeight),
-        };
-      });
+      const overflows = await locator.evaluate(
+        (el) => el.scrollWidth > el.clientWidth + 1,
+      );
       expect(overflows, `${name} overflows`).toBe(false);
-      expect(lines, `${name} wraps`).toBeGreaterThan(1);
+
+      const breaks = await textBeforeLineBreaks(locator);
+      const atSoftHyphen = breaks.filter((text) => text.endsWith(SHY));
+      expect(atSoftHyphen.length, `${name} breaks`).toBeGreaterThan(0);
+      // Where `hyphens: auto` applies, the browser may add its own breaks.
+      if ((await hyphensOf(locator)) === 'manual') {
+        expect(atSoftHyphen, `${name} breaks`).toEqual(breaks);
+      }
     }
   });
 
@@ -157,11 +192,28 @@ test.describe('Soft hyphens in edit mode', () => {
     await page.goto('/soft-hyphens/edit');
     await expect(page.locator('#toolbar-save')).toBeVisible();
 
+    // The form only sends modified fields, so change the title, the
+    // description, and the blocks to have all of them saved again.
+    for (const editor of [
+      page.locator('.block.title [contenteditable=true]'),
+      page.locator('.block.description [contenteditable=true]'),
+      page.locator('.block-editor-slate [contenteditable=true]').first(),
+    ]) {
+      await editor.click();
+      await editor.press('End');
+      await page.keyboard.insertText('!');
+      await expect(editor).toContainText('!');
+    }
+
     await save(page);
     await page.reload();
 
-    for (const [name, locator] of Object.entries(viewLocations(page))) {
+    const locations = viewLocations(page);
+    for (const [name, locator] of Object.entries(locations)) {
       expect(countShy(await textOf(locator)), name).toBe(SHY_COUNT);
+    }
+    for (const name of ['title', 'description', 'Text block paragraph']) {
+      await expect(locations[name], name).toContainText('!');
     }
   });
 

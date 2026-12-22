@@ -20,7 +20,7 @@ automatic hyphenation
     The browser then divides words itself, using the hyphenation rules for the page language.
 
 Soft hyphens work across the site.
-Automatic hyphenation works only when the site language matches the language of the content.
+Automatic hyphenation works only when the language set on the page matches the language of its text.
 
 
 ## Soft hyphen support
@@ -56,20 +56,21 @@ Soft hyphens are invisible in edit mode unless the line breaks at one.
 ## Automatic hyphenation
 
 The theme's `word-break` mixin in {file}`src/theme/_typo-custom.scss` sets `hyphens: auto` together with `overflow-wrap: break-word`.
-It applies to `h1` to `h4`, ordered lists, the teaser head title, the sitemap, and navigation entries.
-Paragraphs and teaser descriptions also get `hyphens: auto`.
+It applies to `h1` to `h4`, paragraphs (including teaser descriptions), lists, the teaser head title, the sitemap, and navigation entries.
 
 The browser hyphenates according to the `lang` attribute of the page.
-Volto sets this attribute from the site's default language.
+Volto sets this attribute from the language of the content item.
+If the item has no language, Volto uses the current interface language.
 
-- When the site language matches the content, the browser divides long words at correct syllables and shows a hyphen.
-- When it does not match, for example German content on an English site, the browser cannot divide the words.
+- When the page language matches the text, the browser divides long words at correct syllables and shows a hyphen.
+- When it does not match, for example German text on a page set to English, the browser cannot divide the words.
   `overflow-wrap: break-word` then cuts them at an arbitrary letter, without a hyphen.
 
-Set the site language in {menuselection}`Site Setup --> Language` to the language of your content.
+Set the language of each content item to the language of its text.
+The default language in {menuselection}`Site Setup --> Language` doesn't change the language already stored on existing content.
 
 Teaser titles and breadcrumbs use `hyphens: manual`.
-They never hyphenate automatically, so long words without soft hyphens break without a hyphen there, regardless of the site language.
+They never hyphenate automatically, so long words without soft hyphens break without a hyphen there, regardless of the page language.
 
 
 ## Browser differences
@@ -82,7 +83,7 @@ Inside words that contain soft hyphens, browsers handle `hyphens: auto` differen
 | Firefox | Same as Chromium, when it has hyphenation rules for the page language. |
 | Safari (WebKit) | Breaks only at soft hyphens. |
 
-For example, with the site language set to German, Chromium and Firefox may break `Rind­fleisch…` as `Rindflei-sche…` instead of at the soft hyphen.
+For example, with the page language set to German, Chromium and Firefox may break `Rind­fleisch…` as `Rindflei-sche…` instead of at the soft hyphen.
 To make the browser use only the soft hyphens in a location, give it `hyphens: manual`.
 
 
@@ -91,11 +92,11 @@ To make the browser use only the soft hyphens in a location, give it `hyphens: m
 - Plone's search index splits words at soft hyphens.
   Searching for a whole word does not find content where that word contains soft hyphens.
   Searching for one of its syllables does.
-- Volto removes soft hyphens from the `<title>` tag, but not from the `og:title` meta tag.
+- Volto removes soft hyphens from the `<title>` tag, but not from the `description`, `og:title`, and `og:description` meta tags.
 - Soft hyphens are invisible in sidebar inputs, so editors cannot see where they are.
 
 
 ## Tests
 
-The acceptance tests in {file}`frontend/acceptance/tests/main/soft-hyphens.test.ts` check that soft hyphens are rendered, survive editing and saving, and can be typed and pasted.
+The acceptance tests in {file}`frontend/acceptance/tests/main/soft-hyphens.test.ts` check that soft hyphens are rendered, break lines, survive editing and saving, and can be typed and pasted.
 The support described on this page was tested with Volto Light Theme 8.3.1, Volto 19.6.1, and Plone 6.2.2, in Chromium 159, Firefox 159, and WebKit 27.2.
