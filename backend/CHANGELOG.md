@@ -2,6 +2,11 @@
 
 <!-- towncrier release notes start -->
 
+## 8.3.2 (2026-12-22)
+
+No significant changes.
+
+
 ## 8.3.1 (2026-12-10)
 
 No significant changes.

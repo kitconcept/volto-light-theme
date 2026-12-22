@@ -8,6 +8,19 @@
 
 <!-- towncrier release notes start -->
 
+## 8.3.2 (2026-12-22)
+
+
+### Bugfix
+
+- Fixed the header, navigation, footer and logo briefly falling back to their default look when going from non-content routes to content routes. @iFlameing 
+- Fixed the page shifting left and back when going from non-content routes to content routes while logged in. @iFlameing 
+
+
+### Internal
+
+- Add playwright tests for hyphenation and soft hyphens. @jnptk 
+
 ## 8.3.1 (2026-12-10)
 
 
