@@ -3,3 +3,27 @@ packages:
   - 'packages/volto-light-theme'
   # This is for the packages in nested subdirs of packages/
   - 'packages/**/packages/*'
+
+# Shared pnpm settings of Volto. Keep its version in sync with the Volto version.
+configDependencies:
+  '@plone/pnpm-plugin-volto': ^19.9.0
+
+minimumReleaseAgeExclude:
+  - '@plone/pnpm-plugin-volto'
+
+# Added to the settings that the plugin provides
+publicHoistPattern:
+  - '*playwright*'
+
+overrides:
+  webpack: 'catalog:'
+  '@types/node': ^24
+  # We use Playwright, so remove Cypress from the dependency tree
+  cypress: '-'
+  '@testing-library/cypress': '-'
+  cypress-axe: '-'
+  cypress-file-upload: '-'
+
+allowBuilds:
+  full-icu: true
+  sharp: true
