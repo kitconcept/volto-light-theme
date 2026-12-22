@@ -30,7 +30,9 @@ test.describe('Blocks Tests', () => {
     });
     await page.goto('/test-doc');
     await expect(
-      page.locator('#page-document .blocks-group-wrapper div'),
-    ).toHaveText('Unknown Block missing');
+      page.locator('#page-document').getByText('Unknown Block missing', {
+        exact: true,
+      }),
+    ).toBeVisible();
   });
 });

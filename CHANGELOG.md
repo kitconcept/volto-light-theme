@@ -1,6 +1,106 @@
 # kitconcept's volto-light-theme Release Notes
 
 <!-- towncrier release notes start -->
+## 8.3.1 (2026-12-10)
+
+### Backend
+
+No significant changes.
+
+
+
+
+### Frontend
+
+
+#### Internal
+
+- Stopped copying the whole `frontend/packages` folder into the Storybook build, which made the Read the Docs output exceed 2 GB and the build fail. @sneridagh [#990](https://github.com/kitconcept/volto-light-theme/pull/990)
+- Upgrade volto-heading-block to 2.6.1. @iRohitSingh 
+
+
+
+### Project
+
+
+#### Internal
+
+- Upgrade volto-heading-block to 2.6.1. @iRohitSingh 
+
+
+
+## 8.3.0 (2026-12-09)
+
+### Backend
+
+
+#### New features:
+
+- Added an "Infobox Block" example page to the example content. @iFlameing 
+
+
+
+### Frontend
+
+
+#### Feature
+
+- Added the `@kitconcept/volto-infobox-block` add-on with a background color picker. @iFlameing 
+
+
+#### Internal
+
+- Upgrade `@kitconcept/volto-highlight-block` to 5.4.0. @sneridagh [#989](https://github.com/kitconcept/volto-light-theme/pull/989)
+
+
+
+### Project
+
+
+#### Feature
+
+- Added `@kitconcept/volto-infobox-block` to the recommended add-ons. @iFlameing 
+
+
+#### Internal
+
+- Upgrade `@kitconcept/volto-highlight-block` to 5.4.0. @sneridagh [#989](https://github.com/kitconcept/volto-light-theme/pull/989)
+
+
+#### Documentation
+
+- Explain in `AGENTS.md` where a new acceptance test goes: the shared `common/` folder that every VLT-based distribution runs, or `main/`. @sneridagh 
+
+
+
+## 8.2.1 (2026-12-07)
+
+### Backend
+
+No significant changes.
+
+
+
+
+### Frontend
+
+
+#### Internal
+
+- Upgrade `@eeacms/volto-accordion-block` to 14.1.0, so the accordion block is described by the `@blocks-schema` endpoint. @ericof [#984](https://github.com/kitconcept/volto-light-theme/pull/984)
+- Renamed the `core/` acceptance tests to `common/`, the tests every VLT-based distribution runs against its own site, and made them independent of VLT's own markup and content model. @sneridagh 
+
+
+
+### Project
+
+
+#### Internal
+
+- Upgrade `@eeacms/volto-accordion-block` to 14.1.0, so the accordion block is described by the `@blocks-schema` endpoint. @ericof [#984](https://github.com/kitconcept/volto-light-theme/pull/984)
+
+
+
 ## 8.2.0 (2026-11-27)
 
 ### Backend

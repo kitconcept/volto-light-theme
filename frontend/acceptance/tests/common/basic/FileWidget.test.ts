@@ -8,7 +8,8 @@ test('As editor I am able to see the preview of uploading image', async ({
   await login(page);
   await page.goto('/');
   await page.locator('#toolbar-add').click();
-  await page.locator('#toolbar-add-news-item').click();
+  // Every distribution has the Image type and its `image` field.
+  await page.locator('#toolbar-add-image').click();
   await page
     .locator('input#field-image')
     .setInputFiles(fixturePath('image.png'));

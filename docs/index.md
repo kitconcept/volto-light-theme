@@ -73,6 +73,7 @@ reference/colors
 reference/widgets
 reference/slots
 reference/image-aspect-ratio
+reference/hyphenation
 reference/helpers
 reference/card
 reference/feature-flags

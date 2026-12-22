@@ -3,11 +3,13 @@ import { expect } from '../../test';
 
 export async function loginThroughForm(page: Page) {
   await page.goto('/login');
-  await page.locator('#login').fill('admin');
-  await expect(page.locator('#login')).toHaveValue('admin');
-  await page.locator('#password').fill('secret');
-  await expect(page.locator('#password')).toHaveValue('secret');
-  await page.locator('#login-form-submit').click();
+  const login = page.getByLabel('Login Name', { exact: true });
+  const password = page.getByLabel('Password', { exact: true });
+  await login.fill('admin');
+  await expect(login).toHaveValue('admin');
+  await password.fill('secret');
+  await expect(password).toHaveValue('secret');
+  await page.getByRole('button', { name: 'Log in', exact: true }).click();
   await expect(page.locator('body')).toHaveClass(/has-toolbar/);
   await expect(page.locator('#toolbar-personal')).toBeVisible();
 }

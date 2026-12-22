@@ -25,7 +25,11 @@ export async function editListing(page: Page, path = '/my-page') {
   await expect(page).toHaveURL(`${path}/edit`);
   await addBlockFromSlashMenu(page, 'listing');
 }
-export async function addCriterion(page: Page, name: string) {
+// The criterion of the `path` index is "Location" in Plone, and "Path" in
+// distributions based on kitconcept.core.
+export const PATH_CRITERION = /^(Location|Path)$/;
+
+export async function addCriterion(page: Page, name: string | RegExp) {
   await page
     .locator('.block-editor-listing')
     .last()
@@ -54,7 +58,7 @@ export async function typeCriterion(page: Page, type: string) {
     .click();
 }
 export async function relativeLocation(page: Page) {
-  const row = await addCriterion(page, 'Location');
+  const row = await addCriterion(page, PATH_CRITERION);
   await row.getByText('Absolute path', { exact: true }).click();
   await row
     .locator('.react-select__option')

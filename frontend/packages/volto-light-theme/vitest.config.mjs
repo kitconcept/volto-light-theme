@@ -68,6 +68,8 @@ const blocksDocsLoaderPath = createBlocksDocsLoader([
   ...blockAddons.map((name) =>
     path.resolve(__dirname, `../${name}/packages/${name}/src`),
   ),
+  // The accordion is installed from npm, so its docs are read from node_modules
+  path.resolve(__dirname, '../../node_modules/@eeacms/volto-accordion-block/src'),
 ]);
 
 // Volto's modules deep-import semantic-ui-react (for example its
@@ -94,6 +96,12 @@ const localAliases = {
   '@plone/components/dist': path.resolve(
     __dirname,
     '../../core/packages/components/dist',
+  ),
+  // The accordion imports its own components by package name, which Volto maps
+  // to the package's `src` folder
+  '@eeacms/volto-accordion-block/components': path.resolve(
+    __dirname,
+    '../../node_modules/@eeacms/volto-accordion-block/src/components',
   ),
   // Add-ons import their own modules by package name, as the app resolves them
   ...Object.fromEntries(

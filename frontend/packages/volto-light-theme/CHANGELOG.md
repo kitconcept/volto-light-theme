@@ -8,6 +8,34 @@
 
 <!-- towncrier release notes start -->
 
+## 8.3.1 (2026-12-10)
+
+
+### Internal
+
+- Stopped copying the whole `frontend/packages` folder into the Storybook build, which made the Read the Docs output exceed 2 GB and the build fail. @sneridagh [#990](https://github.com/kitconcept/volto-light-theme/pull/990)
+- Upgrade volto-heading-block to 2.6.1. @iRohitSingh 
+
+## 8.3.0 (2026-12-09)
+
+
+### Feature
+
+- Added the `@kitconcept/volto-infobox-block` add-on with a background color picker. @iFlameing 
+
+
+### Internal
+
+- Upgrade `@kitconcept/volto-highlight-block` to 5.4.0. @sneridagh [#989](https://github.com/kitconcept/volto-light-theme/pull/989)
+
+## 8.2.1 (2026-12-07)
+
+
+### Internal
+
+- Upgrade `@eeacms/volto-accordion-block` to 14.1.0, so the accordion block is described by the `@blocks-schema` endpoint. @ericof [#984](https://github.com/kitconcept/volto-light-theme/pull/984)
+- Renamed the `core/` acceptance tests to `common/`, the tests every VLT-based distribution runs against its own site, and made them independent of VLT's own markup and content model. @sneridagh 
+
 ## 8.2.0 (2026-11-27)
 
 
