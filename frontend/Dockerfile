@@ -26,3 +26,7 @@ LABEL maintainer="Plone Foundation <collective@plone.org>" \
       org.label-schema.vendor="Plone Foundation"
 
 COPY --from=builder /app/ /app/
+
+# Store pnpm and its config dependencies in the image. Otherwise the container
+# downloads them on every start, and can't start without access to npm.
+RUN pnpm --filter @plone/volto exec true
