@@ -1,5 +1,6 @@
 import type { ConfigType } from '@plone/registry';
 import type { VLTSettings } from '../types';
+import ToolbarSpace from '../components/Toolbar/ToolbarSpace';
 import { replaceTableEmitter, withTablePaste } from '../helpers/tablePaste';
 
 declare module '@plone/types' {
@@ -41,6 +42,11 @@ export default function install(config: ConfigType) {
       tags: 'vlt',
     },
   };
+  config.settings.appExtras = [
+    ...(config.settings.appExtras || []),
+    { match: '', component: ToolbarSpace },
+  ];
+
   config.settings.navDepth = 3;
   config.settings.slate.useLinkedHeadings = false;
   // Pasted tables become Table blocks instead of tables inside a Text block

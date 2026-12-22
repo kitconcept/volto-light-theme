@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import isEmpty from 'lodash/isEmpty';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import doesNodeContainClick from '../../helpers/doesNodeContainClick';
+import { useStickyContent } from '@kitconcept/volto-light-theme/helpers/useStickyContent';
 import { useIntl, defineMessages } from 'react-intl';
 import cx from 'classnames';
 import { getBaseUrl } from '@plone/volto/helpers/Url/Url';
@@ -36,22 +37,7 @@ type NavigationProps = {
   pathname: string;
 };
 
-type HeaderSettings = {
-  has_fat_menu?: boolean;
-};
-
 type RootState = {
-  content: {
-    data?: {
-      '@components'?: {
-        inherit?: {
-          'voltolighttheme.header'?: {
-            data?: HeaderSettings;
-          };
-        };
-      };
-    };
-  };
   form: {
     global?: {
       has_fat_menu?: boolean;
@@ -75,11 +61,9 @@ const Navigation = ({ pathname }: NavigationProps) => {
   const navigation = useRef<HTMLElement | null>(null);
   const dispatch = useDispatch();
   const intl = useIntl();
-  const headerSettings = useSelector(
-    (state: RootState) =>
-      state.content.data?.['@components']?.inherit?.['voltolighttheme.header']
-        ?.data,
-  );
+  const content = useStickyContent();
+  const headerSettings =
+    content?.['@components']?.inherit?.['voltolighttheme.header']?.data;
   const formData = useSelector((state: RootState) => state.form.global);
 
   const hasFatMenuSetting =

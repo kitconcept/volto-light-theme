@@ -5,6 +5,7 @@ import { Link, useHistory } from 'react-router-dom';
 import cx from 'classnames';
 import { CSSTransition } from 'react-transition-group';
 import doesNodeContainClick from '../../helpers/doesNodeContainClick';
+import { useStickyContent } from '@kitconcept/volto-light-theme/helpers/useStickyContent';
 import isEmpty from 'lodash/isEmpty';
 import config from '@plone/volto/registry';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
@@ -62,11 +63,9 @@ const MenuItem = ({
     }
   }, [resetToRoot]);
 
-  const headerSettings = useSelector(
-    (state) =>
-      state.content.data?.['@components']?.inherit?.['voltolighttheme.header']
-        ?.data,
-  );
+  const stickyContent = useStickyContent();
+  const headerSettings =
+    stickyContent?.['@components']?.inherit?.['voltolighttheme.header']?.data;
   const formData = useSelector((state) => state.form.global);
 
   const has_intranet_header =
@@ -157,11 +156,9 @@ const MobileNavigation = (props) => {
   const items = useSelector((state) => state.navigation.items || []);
   const history = useHistory();
   const isClient = useClient();
-  const headerSettings = useSelector(
-    (state) =>
-      state.content.data?.['@components']?.inherit?.['voltolighttheme.header']
-        ?.data,
-  );
+  const stickyContent = useStickyContent();
+  const headerSettings =
+    stickyContent?.['@components']?.inherit?.['voltolighttheme.header']?.data;
   const formData = useSelector((state) => state.form.global);
   const has_intranet_header =
     isClient && !isEmpty(formData)

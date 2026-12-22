@@ -90,6 +90,7 @@ const renderNavigation = ({
   const store = mockStore({
     content: {
       data: {
+        '@id': '/page',
         '@components': {
           inherit: {
             'voltolighttheme.header': {
