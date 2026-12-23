@@ -27,6 +27,7 @@ type FormState = {
   actions: {
     actions: ActionsResponse;
   };
+  errorContext: Content;
 };
 
 const Anontools = () => {
@@ -35,10 +36,16 @@ const Anontools = () => {
     (state) => state.content.data,
     shallowEqual,
   );
-  const actions = useSelector<FormState, ActionsResponse>(
+  const contentActions = useSelector<FormState, ActionsResponse>(
     (state) => state.actions.actions,
     shallowEqual,
   );
+  // A page that is not found has no content: its actions come with the error.
+  const errorActions = useSelector<FormState, ActionsResponse | undefined>(
+    (state) => state.errorContext?.['@components']?.actions,
+    shallowEqual,
+  );
+  const actions = (!content && errorActions) || contentActions;
 
   const loginAction = actions.user?.find((o) => o.id === 'login');
   const registerAction = actions.user?.find((o) => o.id === 'join');

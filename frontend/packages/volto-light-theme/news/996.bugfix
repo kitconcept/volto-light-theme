@@ -1,0 +1,1 @@
+Show the site colours, footer links and login link on a page that is not found, instead of the defaults: `Theming`, the footer links and `Anontools` fall back to `errorContext`, which now keeps its settings while the page is fetched again in the browser. @jladage
