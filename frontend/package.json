@@ -77,30 +77,5 @@
     "@kitconcept/volto-slider-block": "workspace:*",
     "@plonegovbr/volto-social-media": "^3.1.0"
   },
-  "pnpm": {
-    "overrides": {
-      "@pmmmwh/react-refresh-webpack-plugin": "^0.5.15",
-      "react-refresh": "^0.14.2",
-      "webpack": "catalog:",
-      "cypress": "-",
-      "@testing-library/cypress": "-",
-      "@types/node": "^24",
-      "cypress-axe": "-",
-      "cypress-file-upload": "-"
-    },
-    "ignoredBuiltDependencies": [
-      "@parcel/watcher"
-    ],
-    "onlyBuiltDependencies": [
-      "core-js",
-      "core-js-pure",
-      "es5-ext",
-      "esbuild",
-      "full-icu",
-      "lightningcss-cli",
-      "sharp",
-      "unrs-resolver"
-    ]
-  },
-  "packageManager": "pnpm@10.20.0"
+  "packageManager": "pnpm@12.30.1"
 }

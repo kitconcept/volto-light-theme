@@ -9,13 +9,19 @@ function occurrences(container: Locator) {
 async function choose(container: Locator, selector: string, option: string) {
   const select = container.locator(selector);
   const menu = container.locator('.react-select__menu');
-  await select.click();
-  // Depending on the layout, the click can land on the select's input and
-  // only focus it. The keyboard opens the menu either way.
-  if (!(await menu.isVisible())) {
-    await select.press('ArrowDown');
-  }
-  await menu.getByText(option, { exact: true }).click();
+  // Volto closes the menu when the modal scrolls. The click itself scrolls the
+  // modal if the select is partly out of view, so open the menu again then.
+  await expect(async () => {
+    if (!(await menu.isVisible())) {
+      await select.click();
+    }
+    // Depending on the layout, the click can land on the select's input and
+    // only focus it. The keyboard opens the menu either way.
+    if (!(await menu.isVisible())) {
+      await select.press('ArrowDown');
+    }
+    await menu.getByText(option, { exact: true }).click({ timeout: 2_000 });
+  }).toPass();
 }
 
 async function date(container: Locator, selector: string, value: string) {

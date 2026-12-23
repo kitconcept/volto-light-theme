@@ -10,7 +10,7 @@ build:
   os: ubuntu-22.04
   tools:
     python: "3.13"
-    nodejs: "22"
+    nodejs: "24"
   jobs:
     install:
       - pip install uv
