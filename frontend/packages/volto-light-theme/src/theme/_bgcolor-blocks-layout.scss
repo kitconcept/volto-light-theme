@@ -1213,6 +1213,12 @@
           .headline {
             color: var(--theme-foreground-color);
           }
+
+          // The placeholder keeps its own light message box, so its text
+          // keeps the box's color instead of the theme's foreground.
+          .teaser-item.placeholder p {
+            color: inherit;
+          }
         }
 
         .title {
