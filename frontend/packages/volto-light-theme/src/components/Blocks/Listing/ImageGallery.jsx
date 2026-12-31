@@ -95,7 +95,7 @@ const ImageGalleryTemplate = ({ items }) => {
       description: (
         <>
           <div className="title">{item.title}</div>
-          <div className="description">{item.description}</div>
+          <p className="description">{item.description}</p>
           <div className="credits">{item.copyright_and_sources}</div>
         </>
       ),
