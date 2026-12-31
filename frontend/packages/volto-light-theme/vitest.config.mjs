@@ -33,6 +33,7 @@ const blockAddons = [
 // Bare imports of the add-on sources. Those sources live outside any
 // node_modules, so these resolve to the copies this package or Volto installs.
 const addonDependencies = [
+  '@loadable/component',
   'classnames',
   'deepmerge',
   'embla-carousel-autoplay',
@@ -43,6 +44,7 @@ const addonDependencies = [
   'react-aria-components',
   'react-contenteditable',
   'react-dom',
+  'react-image-gallery',
   'react-intl',
   'react-redux',
   'react-router-dom',
