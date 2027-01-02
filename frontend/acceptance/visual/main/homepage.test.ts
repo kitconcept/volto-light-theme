@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './base-fixture';
 
 test('Homepage', async ({ page }) => {
   await page.goto('/', { waitUntil: 'networkidle' });
