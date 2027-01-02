@@ -32,7 +32,7 @@ export type footerLogo = {
   title: string;
   logo: Image;
   href: Array<hrefType>;
-  openInNewTab: boolean;
+  openLinkInNewTab: boolean;
 };
 
 export type iconLink = {
