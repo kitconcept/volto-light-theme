@@ -39,14 +39,12 @@ const LogosContainer = (props: LogosContainerProps) => {
                 logoInfo.hrefTitle = logo.href[0]['title'];
                 logoInfo.href = flattenToAppURL(logo.href[0]['@id']);
               }
-              if (logo?.logo && logo.logo[0]?.image_scales) {
-                logoInfo.logoHref = logo.logo[0]['@id'];
+              const image = logo?.logo?.[0];
+              if (image) {
+                const scale = image.image_scales?.[image.image_field]?.[0];
+                logoInfo.logoHref = image['@id'];
                 logoInfo.srcAlt = logo['alt'];
-                logoInfo.src = `${flattenToAppURL(logoInfo.logoHref)}/${logo.logo[0].image_scales[logo.logo[0].image_field][0].download}`;
-              } else if (logo?.logo && logo.logo[0]) {
-                logoInfo.logoHref = logo.logo[0]['@id'];
-                logoInfo.srcAlt = logo['alt'];
-                logoInfo.src = `${flattenToAppURL(logoInfo.logoHref)}/@@images/image`;
+                logoInfo.src = `${flattenToAppURL(logoInfo.logoHref)}/${scale?.download ?? '@@images/image'}`;
               }
 
               if (!logoInfo.src) return null;
@@ -59,7 +57,7 @@ const LogosContainer = (props: LogosContainerProps) => {
                     className="logo-link"
                     to={logoInfo.href}
                     title={logoInfo.hrefTitle || logoInfo.srcAlt}
-                    openLinkInNewTab={logo.openInNewTab}
+                    openLinkInNewTab={logo.openLinkInNewTab}
                   >
                     <img
                       className="logo-image"
